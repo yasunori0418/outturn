@@ -14,7 +14,7 @@ pkgs.buildGoModule {
   version = "0.1.0";
   src = ../..;
   modRoot = "go";
-  vendorHash = "sha256-zNR5lwy3G+MJEOyU9OP/KYFDWid1hzPOo8GtExfaKW0=";
+  vendorHash = "sha256-Ky3/sE4oggBTFS0JVzr+vpex2OpRuZI6gl5KFixZ+bA=";
   subPackages = [ "cmd/validate" ];
   doCheck = true;
   checkPhase = ''
