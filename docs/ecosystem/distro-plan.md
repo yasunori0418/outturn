@@ -23,7 +23,7 @@ build(Nix eval/build)
 - **責務**: kernel / initrd / cmdline の ESP への copy、 `/boot/loader/entries/*.conf` の生成・削除、layat 世代とエントリの同期
 - **なぜ layat に入れないか**: ESP は FAT32 で symlink 不可・容量有限。保持世代数ポリシーや世代 GC とエントリ削除の同期という独自の関心事を持つ
 - **価値**: 「ブートメニューから旧世代を選べる」= Nix 系ディストロの殺し文句。これがないと rollback が稼働中システムに閉じる
-- **I/F**: `<ブート世代マネージャ> sync --json < generations.json`
+- **I/F**: `<ブート世代マネージャ> apply --json --manifest generations.json --esp <dir>`（→ [ツール契約](tool-contract.md)）
 
 ### setuid ラッパー生成ツール【新規実装】
 
@@ -58,7 +58,7 @@ build(Nix eval/build)
 
 - 契約: 「各ツールは自分の領分の rollback を持つ」「オーケストレータは逆順に呼ぶだけ」
 - **可逆 / 不可逆の表明を規格に含める**: サービス差分適用ツール（restart の巻き戻し）やユーザー / グループ照合ツール（ユーザー削除はしない）は完全 rollback 不能
-- rollback = 「旧世代の宣言の再適用」（現実を宣言世代 N に一致させる調停）。呼び出し規約（コマンド名・入力の与え方）は outturn の領分外で、オーケストレータの設計時に定める（→ outturn ADR-0014）
+- rollback = 「旧世代の宣言の再適用」（現実を宣言世代 N に一致させる調停）。呼び出し規約（コマンド名・入力の与え方）は outturn の規格の外に置き、[ツール契約](tool-contract.md) で定める（→ outturn ADR-0014, ADR-0030）
 
 ### 3. 特権境界
 
@@ -84,7 +84,7 @@ layat が standalone（NixOS / home-manager / flakes 非依存）で成立して
 ### 4 原則
 
 1. **入力は stdin の JSON か明示引数だけで全て与えられる**: 作業ディレクトリ・環境変数・既定パスの設定ファイルから入力を解決する（暗黙の入力）場合も明示の経路を残し、解決結果をエンベロープの `info` に記録する（→ outturn ADR-0028）。 JSON を生成するのが Nix であることすら要求しない（layat が flakes に依存しないのと同型）
-2. **全ツールに `--dry-run` / `plan`**: 副作用なしで「何をするか」を出力できること。単体試行可能性の実体はこれ
+2. **全ツールに `--dry-run`**: 副作用なしで「何をするか」を出力できること。単体試行可能性の実体はこれ（フラグ名は [ツール契約](tool-contract.md)）
 3. **前提条件の自己申告（`check` サブコマンド）**: 「このホストで動く条件（systemd-boot の有無・root の有無等）」を検査・報告する口を規格化。 オーケストレータは実行前にこれを束ねて呼ぶだけ
 4. **配置先の注入可能性**: `/boot` や `/run/wrappers` をハードコードせず引数で受ける。テスト容易性と standalone 性は同じ設計から出る
 
