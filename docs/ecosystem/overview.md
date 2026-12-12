@@ -43,6 +43,7 @@ outturn の **draft → stable** は **2 ツール適合**（layat + 次ツー�
 | 文書 | 内容 |
 |------|------|
 | [distro-plan.md](distro-plan.md) | ディストリビューション構想の全体プラン（各ツールの詳細責務・standalone 契約・マイルストーン） |
+| [tool-contract.md](tool-contract.md) | ツール契約（オーケストレータが各ツールを呼ぶときの共通サブコマンド名・フラグ名・宣言の渡し方） |
 | [../concept.md](../concept.md) | outturn 規格のコンセプト |
 | [../../spec/v1/spec.md](../../spec/v1/spec.md) | outturn 規格の規範仕様 |
 
