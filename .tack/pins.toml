@@ -1,0 +1,23 @@
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+follows = { nixpkgs-lib = "nixpkgs" }
+
+# id 導出(nix/lib.nix)の評価テスト。flake-parts モジュールが checks に載せる。
+[inputs.nix-unit]
+url = "github:nix-community/nix-unit"
+follows = { nixpkgs = "nixpkgs" }
+
+# フェッチ済みリポジトリを任意パスへ配置する layat（→ https://github.com/yasunori0418/layat）。
+# outturn の開発環境はこの layat を使って mattpocock/skills を .claude/skills/ へ配置する。
+[inputs.layat]
+url = "github:yasunori0418/layat"
+follows = { nixpkgs = "nixpkgs", flake-parts = "flake-parts" }
+
+# Claude Code 用スキル集（mattpocock/skills）。layat の project mode で配置するため、
+# flake として評価せずソースだけを取得する。
+[inputs.matt-skills]
+url = "github:mattpocock/skills"
+type = "fetch"

@@ -1,9 +1,9 @@
 # mattpocock/skills を outturn repo root の .claude/skills/ へ配置する layat の
 # project mode config を flake-parts module として切り出す。
-# layat の flakeModules.default（dev/flake.nix の imports が読む）を前提に、
+# layat の flakeModules.default（dev/flake-module.nix の imports が読む）を前提に、
 # perSystem.layat.skills へ manifest を宣言する。
 #
-# `layat apply skills -f <dev flake>` でビルドし、各 skill を .claude/skills/<name>
+# `layat apply skills -f <リポジトリのルート>` でビルドし、各 skill を .claude/skills/<name>
 # へ store-symlink 配置する。root = projectRoot（git toplevel）なので配置先は
 # repo root 配下。配置物は .gitignore 済み（.claude/skills/*）の ephemeral。
 { inputs, ... }:
@@ -31,7 +31,9 @@ let
     map (p: {
       name = ".claude/skills/${baseNameOf p}";
       value = {
-        src = inputs.matt-skills;
+        # tack の type = "fetch" の pin は store path の文字列になる。layat の src は文字列を
+        # 受け付けないため、flake input と同じ形に包む。
+        src.outPath = inputs.matt-skills;
         subpath = "skills/${p}";
       };
     }) skillSubpaths

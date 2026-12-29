@@ -1,23 +1,22 @@
 {
   description = "outturn — result envelope specification: a single structured JSON document every ecosystem tool writes to stdout to report what actually happened";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-      inputs.nixpkgs-lib.follows = "nixpkgs";
-    };
-
-    # id 導出(nix/lib.nix)の評価テスト。flake-parts モジュールが checks に載せる。
-    nix-unit = {
-      url = "github:nix-community/nix-unit";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
   outputs =
-    inputs@{ flake-parts, nixpkgs, ... }:
+    { self, ... }:
     let
+      # 依存は flake の inputs ではなく .tack/pins.toml で管理する。
+      # _ で始まる属性と __functor は tack の管理用なので、inputs として渡さない。
+      pins = removeAttrs (import ./.tack) [
+        "_meta"
+        "_patched"
+        "__functor"
+      ];
+      # flake-parts の inputs' は引数の inputs ではなく self.inputs を読むため、self 側にも載せる。
+      inputs = pins // {
+        self = self // {
+          inputs = pins;
+        };
+      };
       systems = [
         "x86_64-linux"
         "aarch64-linux"
@@ -25,13 +24,21 @@
         "x86_64-darwin"
       ];
     in
-    flake-parts.lib.mkFlake { inherit inputs; } {
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       inherit systems;
 
       imports = [
+        inputs.flake-parts.flakeModules.partitions
         # nix-unit の評価テストを checks に載せる flake-parts モジュール。
         inputs.nix-unit.modules.flake.default
       ];
+
+      # 開発環境の出力を分け、packages・checks・lib の評価で layat と matt-skills を取得しないようにする。
+      partitionedAttrs = {
+        devShells = "dev";
+        layat = "dev";
+      };
+      partitions.dev.module = ./dev/flake-module.nix;
 
       perSystem =
         { pkgs, ... }:
@@ -94,10 +101,9 @@
           };
 
           # nix-unit: id 導出(nix/lib.nix)の値域・isAscii を評価テストで検証する。
-          # sandbox 内で flake を再 import するため direct input を渡しオフライン評価。
-          nix-unit.inputs = {
-            inherit (inputs) nixpkgs flake-parts nix-unit;
-          };
+          # sandbox 内で flake を再 import する。flake の inputs が無く依存を --override-input で
+          # 渡せないため、tack が pin を取得できるようネットワークを許可する。
+          nix-unit.allowNetwork = true;
           nix-unit.tests = import ./nix/tests.nix {
             inherit (pkgs) lib;
             idLib = import ./nix/lib.nix { inherit (pkgs) lib; };
@@ -109,7 +115,7 @@
       flake = {
         # outturn 規格の参照ライブラリ。id 導出(nix/lib.nix)に、適合ヘルパ
         # mkSchemaCheck を足して export する。
-        lib = (import ./nix/lib.nix { inherit (nixpkgs) lib; }) // {
+        lib = (import ./nix/lib.nix { inherit (inputs.nixpkgs) lib; }) // {
           # ツール側 testdata(自ツールの出力サンプル)を規格 schema で検証する
           # check derivation を生成する。Go 検証器(outturn-validate)をラップし、
           # 呼び出し規約・依存(vendorHash)は outturn 側に閉じる。呼び出し側は

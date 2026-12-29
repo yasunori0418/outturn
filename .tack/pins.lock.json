@@ -1,0 +1,58 @@
+{
+  "$declared": {
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "layat": "github:yasunori0418/layat",
+    "matt-skills": "github:mattpocock/skills",
+    "nix-unit": "github:nix-community/nix-unit",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable"
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493,
+    "public": true
+  },
+  "layat": {
+    "type": "github",
+    "owner": "yasunori0418",
+    "repo": "layat",
+    "rev": "d23825c7c656a34d91d3bd6c4b6aa754e7b88a30",
+    "narHash": "sha256-ebvfZX1UsAXL7NY2Zdz6P1sDKPrn3gB74RUWtllCYSs=",
+    "lastModified": 1795279351,
+    "public": true
+  },
+  "matt-skills": {
+    "type": "github",
+    "owner": "mattpocock",
+    "repo": "skills",
+    "rev": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "narHash": "sha256-tYJ765Nncko2rgfh5UR1+mOMZTC1VCZCXsMXNBxJTk4=",
+    "lastModified": 1796472294,
+    "archive": {
+      "hash": "sha256-krm0vGLrgY605fM7YR8wVJJFwwOEeZ3XAbHtofOAcjE=",
+      "outHash": "sha256-U4ni8ZPekUI0p2bzyvMnWrWRCuK9fhrPo0QOp6pFliM="
+    },
+    "public": true
+  },
+  "nix-unit": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-unit",
+    "rev": "b3d16367c54621fd073aa8c1dd510042f771f624",
+    "narHash": "sha256-11IOL5tyJbB3vMQzzhIULuPtoHJpkLFz4BaKApm6t0Q=",
+    "lastModified": 1784925540,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880,
+    "public": true
+  }
+}
