@@ -115,10 +115,10 @@ nix run .#validate -- path/to/envelope.json
 
 ## 開発環境
 
-テンプレートを `.envrc` にコピーして direnv を許可する。`.envrc` は `dev/` の flake を読み込み（`use flake ./dev`）、開発ツールを入れて mattpocock/skills を layat の project mode で `.claude/skills/` へ配置する。
+テンプレートを `.envrc` にコピーして direnv を許可する。`.envrc` は `dev/flake-module.nix` で定義した開発シェルをルートの flake から読み込み（`use flake`）、開発ツールを入れて mattpocock/skills を layat の project mode で `.claude/skills/` へ配置する。
 
 ```sh
-cp example.envrc .envrc && direnv allow    # または: nix develop ./dev
+cp example.envrc .envrc && direnv allow    # または: nix develop
 ```
 
 ## 関連
