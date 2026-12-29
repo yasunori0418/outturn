@@ -19,21 +19,21 @@
     "type": "github",
     "owner": "yasunori0418",
     "repo": "layat",
-    "rev": "d23825c7c656a34d91d3bd6c4b6aa754e7b88a30",
-    "narHash": "sha256-ebvfZX1UsAXL7NY2Zdz6P1sDKPrn3gB74RUWtllCYSs=",
-    "lastModified": 1795279351,
+    "rev": "b20abb644b69e621b1b1860f2aba0704eec70040",
+    "narHash": "sha256-bpISdsD8syPKWnSa+9KUXCip5KmDwN5tw1lkSFZa0FA=",
+    "lastModified": 1798532841,
     "public": true
   },
   "matt-skills": {
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "f72828b1963140a33111a18bb3c4c64ebac305bc",
-    "narHash": "sha256-tYJ765Nncko2rgfh5UR1+mOMZTC1VCZCXsMXNBxJTk4=",
-    "lastModified": 1796472294,
+    "rev": "558baad362af1352fb24c7998d758ba15ed8d581",
+    "narHash": "sha256-pMzH5b/Cli220SwAfGRBClUT2EsShgoivC1O+0XPbrA=",
+    "lastModified": 1798474392,
     "archive": {
-      "hash": "sha256-krm0vGLrgY605fM7YR8wVJJFwwOEeZ3XAbHtofOAcjE=",
-      "outHash": "sha256-U4ni8ZPekUI0p2bzyvMnWrWRCuK9fhrPo0QOp6pFliM="
+      "hash": "sha256-UnjZZefQfTdB5CTKWfqlmTUsaz3asF4OQaK8X6QNsZI=",
+      "outHash": "sha256-j1gdvsyt5huZAy6W1zUiyMAxN+Eg7EcOE4ScTnKfNU4="
     },
     "public": true
   },
