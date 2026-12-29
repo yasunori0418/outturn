@@ -26,6 +26,8 @@ jobs:
     # `flake-check (os, system)` の context が生成されず merge が永久にブロック
     # される。そのため job・matrix は常に走らせ、step レベルで gate する
     # （関連変更が無ければ何もせず success を report）。
+    # ruleset が要求するのは Linux の 2 つだけ。macOS はランナーの空きを待つ間に
+    # タイムアウトで失敗しうるため、実行はするが必須にしない。
     strategy:
       fail-fast: false
       matrix:

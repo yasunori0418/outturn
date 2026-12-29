@@ -117,10 +117,10 @@ nix run .#validate -- path/to/envelope.json
 
 ## Development environment
 
-Copy the template `.envrc` and allow direnv. It loads the flake under `dev/` (`use flake ./dev`), which installs the dev tooling and places mattpocock/skills into `.claude/skills/` via layat's project mode.
+Copy the template `.envrc` and allow direnv. It loads the development shell defined in `dev/flake-module.nix` through the root flake (`use flake`), which installs the dev tooling and places mattpocock/skills into `.claude/skills/` via layat's project mode.
 
 ```sh
-cp example.envrc .envrc && direnv allow    # or: nix develop ./dev
+cp example.envrc .envrc && direnv allow    # or: nix develop
 ```
 
 ## Related

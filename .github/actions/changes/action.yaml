@@ -25,8 +25,8 @@ runs:
             - 'schema/**'
             - 'testdata/**'
             - 'scripts/**'
-            - 'flake.lock'
-            - 'dev/flake.lock'
+            - '.tack/pins.toml'
+            - '.tack/pins.lock.json'
             - '.github/workflows/**'
             - '.github/actions/**'
 
