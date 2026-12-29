@@ -4,7 +4,7 @@
     "layat": "github:yasunori0418/layat",
     "matt-skills": "github:mattpocock/skills",
     "nix-unit": "github:nix-community/nix-unit",
-    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable"
+    "nixpkgs": "github:NixOS/nixpkgs/nixpkgs-unstable"
   },
   "flake-parts": {
     "type": "github",
@@ -50,9 +50,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-    "lastModified": 1796087880,
+    "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
+    "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
+    "lastModified": 1798263493,
     "public": true
   }
 }
