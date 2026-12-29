@@ -35,6 +35,7 @@
 | [0027](adr/0027-negative-zero-normalization.md) | identity の負ゼロ(`-0`)を `0` に正規化して域内とする |
 | [0028](adr/0028-working-directory-required-and-implicit-input.md) | workingDirectory を必須にし、standalone で暗黙の入力を記録付きで許容する |
 | [0029](adr/0029-rust-reference-implementation.md) | Rust 参照実装の crate を `rust/` に置く |
+| [0030](adr/0030-tool-contract-in-ecosystem-docs.md) | ツールの呼び出し規約をツール契約として docs/ecosystem に置く |
 
 ADR の書式と改訂注記の運用は [`docs/adr/README.md`](adr/README.md) を参照。
 
