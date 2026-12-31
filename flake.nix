@@ -43,7 +43,7 @@
       partitions.dev.module = ./dev/flake-module.nix;
 
       perSystem =
-        { pkgs, ... }:
+        { inputs', pkgs, ... }:
         let
           # outturn の Go 参照実装(CLI outturn-validate)。定義は
           # nix/pkgs/outturn-validate.nix に括り出し、packages.validate /
@@ -106,6 +106,12 @@
           # sandbox 内で flake を再 import する。flake の inputs が無く依存を --override-input で
           # 渡せないため、tack が pin を取得できるようネットワークを許可する。
           nix-unit.allowNetwork = true;
+          # nix-unit は clang の stdenv（darwin）で nativeBuildInputs を入れ子のリストにしており、
+          # 入れ子を拒否する nixpkgs では評価に失敗するため、平坦にする。
+          # https://github.com/nix-community/nix-unit/pull/339 を含む版へ更新したら外す。
+          nix-unit.package = inputs'.nix-unit.packages.nix-unit.overrideAttrs (old: {
+            nativeBuildInputs = pkgs.lib.flatten old.nativeBuildInputs;
+          });
           nix-unit.tests = import ./nix/tests.nix {
             inherit (pkgs) lib;
             idLib = import ./nix/lib.nix { inherit (pkgs) lib; };
