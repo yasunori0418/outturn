@@ -19,9 +19,9 @@
     "type": "github",
     "owner": "yasunori0418",
     "repo": "layat",
-    "rev": "3be6df1c9e2e4e4e285dd029d419e0b8704775f6",
-    "narHash": "sha256-qrPdx1NGEevvbhN0HfJXLYfDlAhNGbaW2tyROUrtNwQ=",
-    "lastModified": 1798541451,
+    "rev": "b2c37a65a40b02dc9df0f73a2aec3e3b521ac692",
+    "narHash": "sha256-unzOlcovywCSPQ4J8xZd1NJp1YDsxrzoy30Azwx162c=",
+    "lastModified": 1798689506,
     "public": true
   },
   "matt-skills": {
@@ -50,9 +50,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
-    "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
-    "lastModified": 1798263493,
+    "rev": "c844c734907996d0ba3628f9b4815934b41e6248",
+    "narHash": "sha256-rI7bDbY2rfK1YowuoHYtnbwXe7WD2nwa+HBCUgoArbw=",
+    "lastModified": 1798613536,
     "public": true
   }
 }
